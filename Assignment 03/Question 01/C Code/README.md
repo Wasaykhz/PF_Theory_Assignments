@@ -36,11 +36,11 @@ If input.txt is missing,it prints error and terminates the code.
 
 ## How the Program Works
 I have used 3 dynamically allocated arrays for storing current generation of cells, implementing rules for next generations, and swapping.
-This program takes input through command line argument from a text file, copys it into current gen array, then applys 4 golden rules of game and stores outcome into Next gen array. then prints it. Then for upcoming generations, it copys next gen array into current gen array, repeats the process of applying golden rule. It repeats this process until Gth Generation.
+This program takes input through command line argument from a text file, copies it into current gen array, then applies 4 golden rules of game and stores outcome into Next gen array, then prints it. Then for upcoming generations, it copies next gen array into current gen array, and repeats the process of applying golden rule. It repeats this process until Gth Generation.
 ### The 4 Golden Rules
 - Rule No 01: Any live cell with two or three live neighbors lives on to the next generation.
 - Rule No 02: Any live cell with less than 2 or more three 3 neighbors dies of under or over population.
 - Rule No 03: Any dead cell with exactly three live neighbors becomes a live cell (reproduction).
 - Rule No 04: Dead remains dead if rule 03 in invalid.
 
-In the end of program
+In the end of program all the dynamically allocated memory is freed to prevent memory leakage.
