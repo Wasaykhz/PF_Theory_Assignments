@@ -1,18 +1,22 @@
-/*
-Program: FIRST N RAMANUJAN–HARDY TAXICAB NUMBERS
-Programmer: Abdul Wasy (26K-0023)
-Dept: BSAI - 1A
-Course: Programming Fundamentals
-Instructor: Sir Syed Farooq Zaidi
-Dated: November 28, 2026
+/* Assignment 03 (Question 6 - First N taxicab numbers)
+ * Name: Abdul Wasy Khanzada
+ * Roll No: 26K-0023
+ * Course: Programming Fundamentals
+ * Course Instructor: Sir Farooque Zaidi
+ * Dated: 28/11/2026
+ * 
+ * Run like this:  ./TaxiCabProblem.exe 10
+ *
+ * Idea: make all sums a^3 + b^3 for a and b up to m, sort them, and look for
+ * equal sums sitting next to each other. If we do not find N numbers we
+ * double m and try again, so there is no fixed upper limit.
 */
 
 #include <stdio.h>
 #include <stdlib.h>
 
 // one cube sum and the two numbers that made it
-struct Pair
-{
+struct Pair {
     unsigned long long sum;
     int a;
     int b;
@@ -32,32 +36,29 @@ int compareSums(const void *p1, const void *p2)
 int main(int argc, char *argv[])
 {
     int N;                          // how many taxicab numbers we want
-    int m = 20;                     // a and b go from 1 to m
+    int m = 20;                     // area of search, a and b go from 1 to m
     int a, b;
-    int total;                      // number of pairs
+    int total;                      // number of pairs in the area of search
     int k;                          // index in the pairs array
-    int i, j, r;                    // i = start of Chhan been, j = end of chhan been
-    int found;                      // taxicab numbers found
+    int i, j, r;                    // i = start of a run, j = end of the run
+    int found;                      // taxicab numbers found in this area of search
     int printed;                    // taxicab numbers printed so far
     unsigned long long limit;       // sums up to m^3 are fully known
     struct Pair *pairs;
 
     // check the command line argument
-    if (argc != 2)
-    {
+    if (argc != 2) {
         printf("Usage: %s N\n", argv[0]);
         return 1;
     }
     N = atoi(argv[1]);
-    if (N < 1)
-    {
+    if (N < 1) {
         printf("Error: N must be a whole number >= 1.\n");
         return 1;
     }
 
-    // Expanding the search area until it has N taxicab numbers
-    while (1)
-    {
+    // keep making the area of search bigger until it has N taxicab numbers
+    while (1) {
         total = m * (m + 1) / 2;    // pairs with 1 <= a <= b <= m
         pairs = (struct Pair *)malloc(total * sizeof(struct Pair));
         if (pairs == NULL)
@@ -68,10 +69,8 @@ int main(int argc, char *argv[])
 
         // make every sum a^3 + b^3
         k = 0;
-        for (a = 1; a <= m; a++)
-        {
-            for (b = a; b <= m; b++)
-            {
+        for (a = 1; a <= m; a++) {
+            for (b = a; b <= m; b++) {
                 pairs[k].sum = (unsigned long long)a * a * a + (unsigned long long)b * b * b;
                 pairs[k].a = a;
                 pairs[k].b = b;
@@ -79,17 +78,17 @@ int main(int argc, char *argv[])
             }
         }
 
-        // sorting them so equal sums come together
+        // sort them so equal sums come together
         qsort(pairs, total, sizeof(struct Pair), compareSums);
 
-        // a sum that is <= m^3 cannot use a cube bigger than m^3, so all its ways are inside the area of search. Bigger sums may be missing some ways.
+        // a sum that is <= m^3 cannot use a cube bigger than m^3, so all its
+        // ways are inside the area of search. Bigger sums may be missing some ways.
         limit = (unsigned long long)m * m * m;
 
         // count the runs of 2 or more equal sums (these are taxicab numbers)
         found = 0;
         i = 0;
-        while (i < total && pairs[i].sum <= limit)
-        {
+        while (i < total && pairs[i].sum <= limit) {
             j = i;
             while (j + 1 < total && pairs[j + 1].sum == pairs[i].sum)
                 j++;                // j is the last pair with this sum
@@ -99,23 +98,21 @@ int main(int argc, char *argv[])
         }
 
         if (found >= N)
-            break;                  // we have enough Taxi Cab Numbers, stop!!
+            break;                  // we have enough, stop
 
-        free(pairs);                // if no of found Taxi Cab Numbers are less than required, then double the area of search
+        free(pairs);                // not enough, so double the area of search
         m = m * 2;
     }
 
     // print the first N taxicab numbers
     printed = 0;
     i = 0;
-    while (i < total && printed < N)
-    {
+    while (i < total && printed < N) {
         j = i;
         while (j + 1 < total && pairs[j + 1].sum == pairs[i].sum)
             j++;
 
-        if (j > i)                  // same sum made in 2 or more ways
-        {
+        if (j > i) {                 // same sum made in 2 or more ways
             printed++;
             printf("%d. %llu = ", printed, pairs[i].sum);
             for (r = i; r <= j; r++)
@@ -129,6 +126,6 @@ int main(int argc, char *argv[])
         i = j + 1;
     }
 
-    free(pairs);                    // freeing the memory
+    free(pairs);                    // give the memory back
     return 0;
 }
