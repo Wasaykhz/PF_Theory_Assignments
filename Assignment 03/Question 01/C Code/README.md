@@ -35,6 +35,7 @@ If input.txt is missing,it prints error and terminates the code.
 
 
 ## How the Program Works
+
 I have used 3 dynamically allocated arrays for storing current generation of cells, implementing rules for next generations, and swapping.
 This program takes input through command line argument from a text file, copies it into current gen array, then applies 4 golden rules of game and stores outcome into Next gen array, then prints it. Then for upcoming generations, it copies next gen array into current gen array, and repeats the process of applying golden rule. It repeats this process until Gth Generation.
 ### The 4 Golden Rules
