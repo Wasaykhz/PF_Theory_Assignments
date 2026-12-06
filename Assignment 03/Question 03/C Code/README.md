@@ -1,0 +1,33 @@
+# Question 3: Polymorphic geometry engine
+
+| Field | Information |
+| :--- | :--- |
+| **NAME** | **ABDUL WASY KHANZADA** |
+| **ROLL NO** | **26K - 0023** |
+| **PROGRAM** | **BS-AI** |
+| **SECTION** | **1A** |
+| **Program** | **Polymorphic geometry engine** |
+| **Pictures** | **C Code Output** |
+
+
+## Problem
+
+This Program Simulates polymorphism with structs that all start with `int type`. One generic function, `float calculateProperty(void *shapePtr, int propertyType)`, returns the area, perimeter/length or distance from the origin for Dot (0), Line (1), Triangle (2), Square (3) and Rectangle (4).
+
+## Files
+
+- `Shapes.c`: the program
+
+## Output
+
+This program has no keyboard input. The shape values are set in `main()`.
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/ddbd8596-5508-47ef-9b81-9d5461c4726a" />
+
+## How the program works
+
+1. Each struct has `int type` as its first member, so `*(int *)shapePtr` reads the type of any shape.
+2. `calculateProperty` switches on the type, casts the `void *` to the right struct pointer, and works out the area, perimeter and centre point.
+3. It then returns the one that `propertyType` asks for (`AREA`, `PERIMETER` or `DISTANCE`).
+4. `main` creates one shape of each kind with `malloc`, keeps the pointers in a `void *` array, prints all properties in one loop.
+
+In the end of program all the dynamically allocated memory is freed to prevent memory leakage.
