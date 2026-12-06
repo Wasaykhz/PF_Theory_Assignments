@@ -14,16 +14,16 @@ For N = 5
 
 <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/c07d9d19-d1a3-42dd-97ff-dd035f25a53f" />
 
+
 For N = 11
 
 <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/5a825235-276a-4b6d-9c12-d2024fbea52f" />
 
-**Invalid input:** N = 4
 
-```
-Enter an odd value of N (3 or more): 4
-Invalid input! N must be odd and at least 3.
-```
+**Invalid input:** N = 6
+
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/2f58f3eb-cfc8-43d2-a1ed-60a8a85f6cc9" />
+
 
 ## How the program works
 
