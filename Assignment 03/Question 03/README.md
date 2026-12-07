@@ -18,10 +18,15 @@ This Program Simulates polymorphism with structs that all start with `int type`.
 
 - `Shapes.c`: the program
 
-## Output
 
-This program has no keyboard input. The shape values are set in `main()`.
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/ddbd8596-5508-47ef-9b81-9d5461c4726a" />
+## IPO Chart
+
+| Category | Details |
+| :--- | :--- |
+| **Input** | • Shape data: type tag and coordinates (Dot, Line, Triangle, Square, Rectangle)<br>• The property wanted: AREA, PERIMETER or DISTANCE |
+| **Process** | • Make each shape with `malloc` and set its `type` first<br>• Store the pointers in a `void *` array<br>• In `calculateProperty`: read the type from the first member, cast the pointer, switch on the type<br>• Work out area, perimeter and centre point<br>• Return the property that was asked for<br>• Free all shapes |
+| **Output** | • A table with area, perimeter/length and distance from (0,0) for each shape<br>• "Unknown type" message for a bad tag |
+
 
 ## How the program works
 
@@ -31,3 +36,11 @@ This program has no keyboard input. The shape values are set in `main()`.
 4. `main` creates one shape of each kind with `malloc`, keeps the pointers in a `void *` array, prints all properties in one loop.
 
 In the end of program all the dynamically allocated memory is freed to prevent memory leakage.
+
+
+## Output
+
+This program has no keyboard input. The shape values are set in `main()`.
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/ddbd8596-5508-47ef-9b81-9d5461c4726a" />
+
+
