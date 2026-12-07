@@ -17,21 +17,14 @@ Print a five-pointed star outline of `*` for an odd value of N, with the pattern
 
 - `Star.c`: the program
 
-## Output
 
-**Run 1:** N = 5
+## IPO Chart
 
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/f08e4474-60c7-42e6-88c6-7bd7df547e22" />
-
-
-**Run 1:** N = 11
-
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/6e32a04c-b648-4d25-9c1e-08cbf96c94fb" />
-
-
-**Invalid input:** N = 4
-
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/b532ec82-dcfe-4ce2-87fb-8c6901131ae8" />
+| Category | Details |
+| :--- | :--- |
+| **Input** | • `N` (an odd number, 3 or more) |
+| **Process** | • Check `N` is odd and at least 3<br>• `rows = 3N-2`, `columns = 4N-3`, `centre column = 2N-2`<br>• Visit every row `i` and column `j`<br>• Decide if `(i, j)` is on the star: top point, arms, sides, legs (outer and inner edge)<br>• Print `*` or a space |
+| **Output** | • The five-pointed star outline made of `*`<br>• Error message for a wrong `N` |
 
 
 ## How the program works
@@ -51,6 +44,24 @@ Pattern rules (rows and columns are counted from 0):
 | Shoulder line | N - 1 | an arm of N stars at each end |
 | Sides under the arms | N to 2N - 2 | columns t and (last column - t), t = row - (N - 1) |
 | Outer edge of the legs | 2N - 1 to 3N - 3 | columns N - 1 - t and 3N - 3 + t, t = row - (2N - 2) |
+
+
+## Output
+
+**Run 1:** N = 5
+
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/f08e4474-60c7-42e6-88c6-7bd7df547e22" />
+
+
+**Run 1:** N = 11
+
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/6e32a04c-b648-4d25-9c1e-08cbf96c94fb" />
+
+
+**Invalid input:** N = 4
+
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/b532ec82-dcfe-4ce2-87fb-8c6901131ae8" />
+
 | Inner edge of the legs | 2N - 1 to 3N - 4 | columns centre - 1 - 2s and centre + 1 + 2s, s = row - (2N - 1) |
 
 I worked out the rules from the N = 3 and N = 5 figures in assignment pdf
