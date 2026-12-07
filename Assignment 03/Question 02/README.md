@@ -18,15 +18,15 @@ This Program computees a 3D FFT of an N x N x N volume using 1D and 2D FFTs. The
 - `FFT3D.c`: the program
 - `grid3d.txt`: the input file
 
-## How to Run
 
-Run like this:  .\FFT3D.exe
+## IPO Chart
 
-## Output
+| Category | Details |
+| :--- | :--- |
+| **Input** | • `grid3d.txt`<br>• `N` on the first line<br>• `N³` float values (the 3D data) |
+| **Process** | • Check `N` is a power of 2<br>• Make one big block of `N³` floats and map sheet pointers and row pointers onto it (real and imaginary parts, original and transposed volume)<br>• Stage 1: 2D FFT on every sheet<br>• Stage 2: transpose, `Transposed[z][y][x] = Original[x][y][z]`<br>• Stage 3: 1D FFT along every row of the transposed volume<br>• Find magnitude = `sqrt(real² + imag²)`<br>• Free everything |
+| **Output** | • Magnitude of the frequency spectrum for the slice `z = 0` (an `N × N` table)<br>• Error message if the file is missing or `N` is not a power of 2 |
 
-If grid3D.txt is missing,it prints error and terminates the code.
-
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/27235109-0085-44c4-8112-108512bb394c" />
 
 ## How the Program Works
 
@@ -39,4 +39,16 @@ The program reads input from grid3D.txt file and valides N. `allocVolume` makes 
 - Stage 3: 1D FFT along every row of the transposed volume.
 - Stage 4: Print the magnitude `sqrt(re^2 + im^2)` of the slice z = 0.
 
-In the end of program  frees all the dynamically allocated memory to prevent memory leakage.
+In the end of program it frees all the dynamically allocated memory to prevent memory leakage.
+
+
+## How to Run
+
+Run like this:  .\FFT3D.exe
+
+## Output
+
+If grid3D.txt is missing,it prints error and terminates the code.
+
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/27235109-0085-44c4-8112-108512bb394c" />
+
