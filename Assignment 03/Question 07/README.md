@@ -47,5 +47,11 @@ The program always reads a file named `points.txt` from the current folder, so c
 
 ## How the program works
 
+- The program read N and point coordinates (x,y) from the input file storing into array of `Dot` Struct pointer of type 0.
+- `computeConvexHull` Computes the convex hull using Andrew's Monotone Chain algorithm. It sorts the point coordinates in ascending order of x and y, and removes repeated pointes leaving unique ones only.
+- It Builds the Lower Hull from left to right and Upper Hull from right to left.
+- It returns a new array of `Line` structs (type 1), one for each side of the hull.
+- `main` calls `calculateProperty` on each Line to get its length, adds the lengths for the perimeter, prints everything and frees both arrays.
 
+If there are less than 3 points or colinear points, then there is no Hull so program prints a message and exits. It also removes the points in the middle of line.
 
