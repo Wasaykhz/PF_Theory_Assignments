@@ -9,8 +9,6 @@ Print a pentagon outline of `*` for an odd value of N, with the pattern describe
 - `Pentagon.c`: the program
 
 
-# Pentagon Outline Pattern
-
 ## IPO Chart
 
 | Category | Details |
