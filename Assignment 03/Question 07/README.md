@@ -18,6 +18,25 @@ The program reads N points from `points.txt`, finds their convex hull, and print
 
 - `ConvexHull.c`: the program
 - `points.txt`, `points1.txt`, `points2.txt`: the three input files
+- 
+
+## IPO Chart
+
+| Category | Details |
+| :--- | :--- |
+| **Input** | • `points.txt`<br>• `N` (number of points, `N >= 3`)<br>• `N` lines of `x,y` coordinates |
+| **Process** | • Read the points into an array of Dot (`type = 0`)<br>• `computeConvexHull`: sort a copy of the points, remove repeated points<br>• Build the lower hull (left to right) and upper hull (right to left), removing points that do not make a left turn (cross product)<br>• Make one Line (`type = 1`) for each side of the hull<br>• Get the length of each Line with `calculateProperty` and add them for the perimeter<br>• Free both arrays |
+| **Output** | • Each hull edge: coordinates and length<br>• Total perimeter<br>• Message if all points are on one line, or the file is missing |
+
+
+## How the program works
+
+- The program read N and point coordinates (x,y) from the input file storing into array of `Dot` Struct pointer of type 0.
+- `computeConvexHull` Computes the convex hull using Andrew's Monotone Chain algorithm. It sorts the point coordinates in ascending order of x and y, and removes repeated pointes leaving unique ones only.
+- It Builds the Lower Hull from left to right and Upper Hull from right to left.
+- It returns a new array of `Line` structs (type 1), one for each side of the hull.
+- `main` calls `calculateProperty` on each Line to get its length, adds the lengths for the perimeter, prints everything and frees both arrays.
+
 
 ## How to compile and run
 
@@ -43,15 +62,6 @@ The program always reads a file named `points.txt` from the current folder, so c
 **Run 3:** `points2.txt`      -> Change name to `points.txt` before you run the code
 
 <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/f48a13cb-9e96-4d5a-a1b4-150ccc9932f8" />
-
-
-## How the program works
-
-- The program read N and point coordinates (x,y) from the input file storing into array of `Dot` Struct pointer of type 0.
-- `computeConvexHull` Computes the convex hull using Andrew's Monotone Chain algorithm. It sorts the point coordinates in ascending order of x and y, and removes repeated pointes leaving unique ones only.
-- It Builds the Lower Hull from left to right and Upper Hull from right to left.
-- It returns a new array of `Line` structs (type 1), one for each side of the hull.
-- `main` calls `calculateProperty` on each Line to get its length, adds the lengths for the perimeter, prints everything and frees both arrays.
 
 If there are less than 3 points or colinear points, then there is no Hull so program prints a message and exits. It also removes the points in the middle of line.
 
