@@ -28,6 +28,13 @@ This Program computees a 3D FFT of an N x N x N volume using 1D and 2D FFTs. The
 | **Output** | • Magnitude of the frequency spectrum for the slice `z = 0` (an `N × N` table)<br>• Error message if the file is missing or `N` is not a power of 2 |
 
 
+## Pseudocode
+<img width="3056" height="4080" alt="Q02A" src="https://github.com/user-attachments/assets/c54d3b7a-1e3d-42f5-9521-f2e3ca57a270" />
+<img width="3056" height="4080" alt="Q02B" src="https://github.com/user-attachments/assets/53b53c68-9ec9-409a-938c-4bacc99cee40" />
+<img width="3056" height="4080" alt="Q02C" src="https://github.com/user-attachments/assets/4402026c-cfb7-4fec-971b-16bde6ace212" />
+
+
+
 ## How the Program Works
 
 The program reads input from grid3D.txt file and valides N. `allocVolume` makes one block of N³ floats, an array of N sheet pointers, and N row pointers per sheet where `sheets[z][y] = &block[z*N*N + y*N]`. This is done for the real and imaginary parts, for the original volume and for the transposed one.
