@@ -28,6 +28,15 @@ This Program Simulates polymorphism with structs that all start with `int type`.
 | **Output** | • A table with area, perimeter/length and distance from (0,0) for each shape<br>• "Unknown type" message for a bad tag |
 
 
+
+## Pseudocode
+
+
+<img width="3056" height="4080" alt="Q03A" src="https://github.com/user-attachments/assets/a37c4c96-775d-4feb-804b-3b473e6c3c9b" />
+<img width="3056" height="4080" alt="Q03B" src="https://github.com/user-attachments/assets/e1995e2e-cee6-4fed-b281-0dab201b35cc" />
+
+
+
 ## How the program works
 
 1. Each struct has `int type` as its first member, so `*(int *)shapePtr` reads the type of any shape.
