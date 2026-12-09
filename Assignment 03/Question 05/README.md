@@ -27,6 +27,12 @@ Print a five-pointed star outline of `*` for an odd value of N, with the pattern
 | **Output** | • The five-pointed star outline made of `*`<br>• Error message for a wrong `N` |
 
 
+## Pseudocode
+
+<img width="3056" height="4080" alt="Q05A" src="https://github.com/user-attachments/assets/53c82059-49c9-42dd-a2cd-8daebc738d95" />
+<img width="4072" height="1113" alt="Q05B" src="https://github.com/user-attachments/assets/9f87b77f-ca13-4006-beca-e97a6060058b" />
+
+
 ## How the program works
 
 1. Ask for N and check that it is odd and at least 3.
