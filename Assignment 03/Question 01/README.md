@@ -32,7 +32,7 @@ This Program stimulate Conway's Game of life. It Uses dynamic 2D arrays (int **)
 
 ## Pseudocode
 
-<img width="3056" height="4080" alt="Q01A" src="https://github.com/user-attachments/assets/8e9461ee-13d6-43d8-b0f4-7534a3614dd6" />
+<img width="1500" height= "auto" alt="Q01A" src="https://github.com/user-attachments/assets/8e9461ee-13d6-43d8-b0f4-7534a3614dd6" />
 <img width="3056" height="4080" alt="Q01B" src="https://github.com/user-attachments/assets/fb0a0c43-f33f-4fcd-835f-de243de3c2f9" />
 
 
