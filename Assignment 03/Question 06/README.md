@@ -28,6 +28,12 @@ Read N from the command line and print the first N numbers that can be written a
 | **Output** | • `N` lines like `1. 1729 = 1^3 + 12^3 = 9^3 + 10^3`<br>• Usage or error message for a bad argument |
 
 
+## Pseudocode
+
+<img width="3056" height="4080" alt="Q06A" src="https://github.com/user-attachments/assets/76d2a529-0235-41a6-bfa0-82ba70de6ec9" />
+<img width="3056" height="4080" alt="Q06B" src="https://github.com/user-attachments/assets/5ebf2cba-2c8d-415e-98b9-c105476a15b2" />
+
+
 ## How the program works
 
 1. Check `argc == 2` and that `N >= 1`.
