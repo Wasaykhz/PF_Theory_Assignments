@@ -30,6 +30,12 @@ This Program stimulate Conway's Game of life. It Uses dynamic 2D arrays (int **)
 | **Output** | • Error message if the file name is missing or the file cannot be opened<br>• The grid for generation `0` up to `G` (`*` live, `.` dead) |
 
 
+## Pseudocode
+
+<img width="3056" height="4080" alt="Q01A" src="https://github.com/user-attachments/assets/8e9461ee-13d6-43d8-b0f4-7534a3614dd6" />
+<img width="3056" height="4080" alt="Q01B" src="https://github.com/user-attachments/assets/fb0a0c43-f33f-4fcd-835f-de243de3c2f9" />
+
+
 ## How the Program Works
 
 I have used 3 dynamically allocated arrays for storing current generation of cells, implementing rules for next generations, and swapping.
