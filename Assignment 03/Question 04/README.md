@@ -18,6 +18,12 @@ Print a pentagon outline of `*` for an odd value of N, with the pattern describe
 | **Output** | • The pentagon outline made of `*`<br>• Error message for a wrong `N` |
 
 
+## Pseudocode
+
+<img width="3056" height="4080" alt="Q04" src="https://github.com/user-attachments/assets/b1d3126f-57f0-4769-9162-9d6a817bad76" />
+
+
+ <br>
 ## How the program works
 
 1. Ask for N and check that it is odd and at least 3.
