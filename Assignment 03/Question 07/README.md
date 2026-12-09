@@ -29,6 +29,12 @@ The program reads N points from `points.txt`, finds their convex hull, and print
 | **Output** | • Each hull edge: coordinates and length<br>• Total perimeter<br>• Message if all points are on one line, or the file is missing |
 
 
+## Pseudocode
+
+<img width="3056" height="4080" alt="Q07A" src="https://github.com/user-attachments/assets/68564351-c965-496a-ac28-5bbf94a82409" />
+<img width="3056" height="4080" alt="Q07B" src="https://github.com/user-attachments/assets/01c7562e-f056-470a-a3c9-5870728a6a00" />
+
+
 ## How the program works
 
 - The program read N and point coordinates (x,y) from the input file storing into array of `Dot` Struct pointer of type 0.
